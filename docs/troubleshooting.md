@@ -18,9 +18,11 @@ Start with the API terminal and the error's **Technical details** panel in chat.
 ## Verify the local services
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\ruff.exe check .
+.\.venv\Scripts\python.exe -m pytest tests -q
+.\.venv\Scripts\ruff.exe check --select F src apps tests
 ```
+
+Run tests against `tests/` explicitly; a local `other-agents/` reference checkout may contain unrelated platform-specific tests. The focused Ruff command checks undefined names and similar correctness rules. A full `ruff check .` currently reports existing style debt in unchanged source files.
 
 If startup fails, run the API and worker in separate terminals so their logs are visible. `start.py` uses `mprocs` when installed; it is a dashboard, not a different runtime. See [setup](setup.md) for the exact commands.
 

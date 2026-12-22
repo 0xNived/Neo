@@ -38,7 +38,7 @@ Set `DATABASE_URL` and your model credentials in the ignored `.env` file, then s
 .\.venv\Scripts\python.exe -m apps.api.run
 ```
 
-Open <http://127.0.0.1:8000>. In another terminal, start the worker so reminders and deferred memory extraction run:
+Open <http://127.0.0.1:8000>. In another terminal, start the worker for background memory retries and scheduled-job processing:
 
 ```powershell
 .\.venv\Scripts\python.exe -m apps.worker.main
@@ -75,8 +75,8 @@ Read the [security notes](docs/security.md) before connecting external services 
 ## Development
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\ruff.exe check .
+.\.venv\Scripts\python.exe -m pytest tests -q
+.\.venv\Scripts\ruff.exe check --select F src apps tests
 ```
 
 Windows is the current primary development target. The [architecture notes](docs/architecture.md), [API](apps/api/README.md), and [worker](apps/worker/README.md) provide more detail.

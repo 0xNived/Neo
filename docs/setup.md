@@ -39,7 +39,7 @@ Open <http://127.0.0.1:8000>. Start the background worker in a second terminal:
 .\.venv\Scripts\python.exe -m apps.worker.main
 ```
 
-The API serves chat and the web interface. The worker processes due reminders and retries memory candidates. It normally stays quiet while idle. For development auto-reload, set `$env:NEO_RELOAD = "true"` before launching the API; leave it off for ordinary use.
+The API serves chat and the web interface and also checks due reminders. The worker independently processes due jobs and, with a configured API-backed extractor, retries memory candidates. It normally stays quiet while idle. For development auto-reload, set `$env:NEO_RELOAD = "true"` before launching the API; leave it off for ordinary use.
 
 ### One terminal with two process views
 
